@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTERWEB STELLAR LLC - Web Development for Small Businesses</title>
+    <meta name="description" content="Professional web development services for small businesses. Affordable, seamless online solutions. A small business that understands your small business.">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d7dd2;
+            --accent: #4299e1;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --background: #ffffff;
+            --surface: #f7fafc;
+            --border: #e2e8f0;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --error: #e53e3e;
+            --focus: #4299e1;
+            --focus-offset: 2px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 100%;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--background);
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+            outline: 2px solid var(--focus);
+            outline-offset: var(--focus-offset);
+        }
+
+        /* Focus Management */
+        *:focus {
+            outline: 2px solid var(--focus);
+            outline-offset: var(--focus-offset);
+        }
+
+        *:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        *:focus-visible {
+            outline: 2px solid var(--focus);
+            outline-offset: var(--focus-offset);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            margin-bottom: 0.5em;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
+        h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+        h3 { font-size: clamp(1.25rem, 2.5vw, 2rem); }
+        h4 { font-size: clamp(1.125rem, 2vw, 1.5rem); }
+
+        p {
+            margin-bottom: 1em;
+            max-width: 65ch;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            padding: clamp(3rem, 8vw, 6rem) 0;
+        }
+
+        /* Header */
+        .header {
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link:focus::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            color: var(--primary);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--background);
+                border: 1px solid var(--border);
+                flex-direction: column;
+                padding: 1rem;
+                display: none;
+            }
+
+            .nav.active {
+                display: flex;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" patternUnits="userSpaceOnUse" width="100" height="100"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
+            margin-bottom: 3rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @media (max-width: 640px) {
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                min-width: 200px;
+            }
+        }
+
+        /* Cards and Grid */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .card {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--surface);
+        }
+
+        .service-card {
+            text-align: center;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-list li {
+            padding: 0.25rem 0;
+            color: var(--text-secondary);
+        }
+
+        .service-list li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .about-text h2 {
+            color: var(--primary);
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: var(--border-radius);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Process Section */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            position: relative;
+            text-align: center;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 1.5rem;
+            right: -1rem;
+            width: 2rem;
+            height: 2px;
+            background: var(--border);
+            z-index: -1;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .process-step::after {
+                display: none;
+            }
+        }
+
+        .step-number {
+            width: 3rem;
+            height: 3rem;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            font-size: 1.25rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--surface);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--background);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--focus);
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .contact-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-link:hover,
+        .contact-link:focus {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .footer p {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+
+            .section {
+                padding: 2rem 0;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .header-content {
+                padding: 0.75rem 0;
+            }
+        }
+
+        /* High Contrast Mode Support */
+        @media (prefers-contrast: high) {
+            :root {
+                --border: #000000;
+                --text-secondary: #000000;
+            }
+
+            .card {
+                border-width: 2px;
+            }
+
+            .form-input,
+            .form-textarea {
+                border-width: 2px;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #63b3ed;
+                --secondary: #4299e1;
+                --accent: #3182ce;
+                --text-primary: #f7fafc;
+                --text-secondary: #e2e8f0;
+                --background: #1a202c;
+                --surface: #2d3748;
+                --border: #4a5568;
+            }
+
+            .hero {
+                background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            }
+
+            .services,
+            .contact {
+                background: var(--surface);
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header,
+            .footer,
+            .btn,
+            .menu-toggle {
+                display: none;
+            }
+
+            .section {
+                padding: 1rem 0;
+            }
+
+            .hero {
+                background: none;
+                color: black;
+            }
+
+            * {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" aria-label="INTERWEB STELLAR LLC Home">
+                    INTERWEB STELLAR LLC
+                </a>
+                <nav class="nav" role="navigation" aria-label="Main navigation" id="main-nav">
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#process" class="nav-link">Process</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+                <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" id="menu-toggle">
+                    ☰
+                    <span class="sr-only">Toggle navigation menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" role="main">
+        <section class="hero section" role="banner">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Professional Web Development for Small Businesses</h1>
+                    <p class="hero-subtitle">Helping small businesses go online seamlessly and affordably</p>
+                    <p class="hero-tagline">"A small business that understands your small business."</p>
+                    <div class="btn-group">
+                        <a href="#contact" class="btn btn-primary">Get Started</a>
+                        <a href="#services" class="btn btn-secondary">View Services</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services section">
+            <div class="container">
+                <h2>Our Services</h2>
+                <p>We provide comprehensive web development solutions tailored specifically for small businesses, ensuring you get maximum value from your investment.</p>
+                
+                <div class="grid grid-3">
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">🌐</div>
+                        <h3>Website Development</h3>
+                        <p>Custom, responsive websites built with modern technologies and best practices for performance and accessibility.</p>
+                        <ul class="service-list">
+                            <li>Mobile-responsive design</li>
+                            <li>Fast loading speeds</li>
+                            <li>SEO optimization</li>
+                            <li>Accessibility compliance</li>
+                        </ul>
+                    </article>
+
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">🛒</div>
+                        <h3>E-Commerce Solutions</h3>
+                        <p>Complete online store setup with secure payment processing and inventory management systems.</p>
+                        <ul class="service-list">
+                            <li>Secure payment integration</li>
+                            <li>Inventory management</li>
+                            <li>Order tracking</li>
+                            <li>Customer accounts</li>
+                        </ul>
+                    </article>
+
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">📱</div>
+                        <h3>Digital Marketing</h3>
+                        <p>Comprehensive digital marketing strategies to help your business reach more customers online.</p>
+                        <ul class="service-list">
+                            <li>Search engine optimization</li>
+                            <li>Social media setup</li>
+                            <li>Analytics integration</li>
+                            <li>Content strategy</li>
+                        </ul>
+                    </article>
+
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">🔧</div>
+                        <h3>Maintenance & Support</h3>
+                        <p>Ongoing website maintenance, updates, and technical support to keep your site running smoothly.</p>
+                        <ul class="service-list">
+                            <li>Regular updates</li>
+                            <li>Security monitoring</li>
+                            <li>Backup services</li>
+                            <li>Technical support</li>
+                        </ul>
+                    </article>
+
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">💼</div>
+                        <h3>Business Consulting</h3>
+                        <p>Strategic guidance on digital transformation and online business growth opportunities.</p>
+                        <ul class="service-list">
+                            <li>Digital strategy planning</li>
+                            <li>Technology recommendations</li>
+                            <li>Growth optimization</li>
+                            <li>Training and education</li>
+                        </ul>
+                    </article>
+
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">🎯</div>
+                        <h3>Custom Solutions</h3>
+                        <p>Tailored web applications and tools designed to meet your specific business requirements.</p>
+                        <ul class="service-list">
+                            <li>Custom web applications</li>
+                            <li>Database integration</li>
+                            <li>API development</li>
+                            <li>Third-party integrations</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About INTERWEB STELLAR LLC</h2>
+                        <p>We are a small business dedicated to helping other small businesses succeed online. With years of experience in web development and digital marketing, we understand the unique challenges and budget constraints that small businesses face.</p>
+                        
+                        <p>Our approach is different because we've been where you are. We know what it's like to wear multiple hats, manage tight budgets, and need solutions that work from day one. That's why we focus on creating affordable, high-quality websites that deliver real results for your business.</p>
+                        
+                        <p>Every project we take on is treated with the same care and attention we'd want for our own business. We're not just building websites – we're building partnerships that help your business grow and thrive in the digital world.</p>
+                    </div>
+                    <div class="about-image" aria-label="Web development illustration">
+                        💻
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section">
+            <div class="container">
+                <h2>Our Process</h2>
+                <p>We follow a proven, step-by-step process to ensure your project is completed on time, within budget, and exceeds your expectations.</p>
+                
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3>Discovery</h3>
+                        <p>We start by understanding your business goals, target audience, and specific requirements through detailed consultation.</p>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3>Planning</h3>
+                        <p>We create a comprehensive project plan including timeline, features, design direction, and technical specifications.</p>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3>Design</h3>
+                        <p>Our design phase focuses on creating an intuitive, attractive interface that represents your brand effectively.</p>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3>Development</h3>
+                        <p>We build your website using modern, secure technologies with a focus on performance and accessibility.</p>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <h3>Testing</h3>
+                        <p>Comprehensive testing ensures your website works flawlessly across all devices and browsers before launch.</p>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <h3>Launch</h3>
+                        <p>We handle the complete launch process and provide training so you can manage your new website confidently.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact section">
+            <div class="container">
+                <h2>Get Started Today</h2>
+                <p>Ready to take your business online? Contact us for a free consultation and quote.</p>
+                
+                <div class="contact-content">
+                    <div class="contact-form">
+                        <form action="#" method="post" novalidate>
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" id="name" name="name" class="form-input" required aria-required="true">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-input" required aria-required="true">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="business" class="form-label">Business Name</label>
+                                <input type="text" id="business" name="business" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service" class="form-label">Service Interested In</label>
+                                <select id="service" name="service" class="form-input">
+                                    <option value="">Select a service...</option>
+                                    <option value="website">Website Development</option>
+                                    <option value="ecommerce">E-Commerce Solutions</option>
+                                    <option value="marketing">Digital Marketing</option>
+                                    <option value="maintenance">Maintenance & Support</option>
+                                    <option value="consulting">Business Consulting</option>
+                                    <option value="custom">Custom Solutions</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea id="message" name="message" class="form-textarea" required aria-required="true" placeholder="Tell us about your project and how we can help..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true">📧</div>
+                            <div>
+                                <strong>Email</strong><br>
+                                <a href="mailto:hello@interwebstellar.com" class="contact-link">hello@interwebstellar.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true">📞</div>
+                            <div>
+                                <strong>Phone</strong><br>
+                                <a href="tel:+1-555-0123" class="contact-link">(555) 123-4567</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true">⏰</div>
+                            <div>
+                                <strong>Business Hours</strong><br>
+                                Monday - Friday: 9 AM - 6 PM<br>
+                                Saturday: 10 AM - 4 PM<br>
+                                Sunday: Closed
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon" aria-hidden="true">💬</div>
+                            <div>
+                                <strong>Free Consultation</strong><br>
+                                Schedule a free 30-
